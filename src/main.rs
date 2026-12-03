@@ -5,6 +5,7 @@ use crate::{config::database, handlers::health::health};
 mod config;
 mod handlers;
 mod models;
+mod repositories;
 
 #[tokio::main]
 async fn main() {
