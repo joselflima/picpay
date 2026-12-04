@@ -2,7 +2,7 @@ use sqlx::SqlitePool;
 
 use crate::{
     errors::transfer_errors::TransferError,
-    repositories::{user_repository, wallet_repository},
+    repositories::{transaction_repository, user_repository, wallet_repository},
 };
 
 pub async fn transfer(
@@ -10,7 +10,7 @@ pub async fn transfer(
     payer_id: i64,
     payee_id: i64,
     amount: i64,
-) -> Result<(), TransferError> {
+) -> Result<i64, TransferError> {
     if amount <= 0 {
         return Err(TransferError::InvalidAmount);
     }
@@ -54,7 +54,10 @@ pub async fn transfer(
     wallet_repository::set_balance(&mut *tx, payer_wallet.id, payer_balance).await?;
     wallet_repository::set_balance(&mut *tx, payee_wallet.id, payee_balance).await?;
 
+    let transaction_id =
+        transaction_repository::create(&mut *tx, payer_wallet.id, payee_wallet.id, amount).await?;
+
     tx.commit().await?;
 
-    Ok(())
+    Ok(transaction_id)
 }

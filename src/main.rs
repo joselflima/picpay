@@ -3,9 +3,11 @@ use axum::{Router, routing::get};
 use crate::{config::database, handlers::health::health};
 
 mod config;
+mod errors;
 mod handlers;
 mod models;
 mod repositories;
+mod services;
 
 #[tokio::main]
 async fn main() {
