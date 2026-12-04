@@ -1,2 +1,2 @@
-pub mod users_repository;
-pub mod wallets_repository;
+pub mod user_repository;
+pub mod wallet_repository;
